@@ -2,6 +2,15 @@ import Link from "next/link";
 import { serverClient } from "../lib/supabase-server";
 import Logout from "./Logout";
 
+const menuLinks = [
+  ["/", "হোম"],
+  ["/jobs", "কাজ"],
+  ["/find-workers", "শ্রমিক খুঁজুন"],
+  ["/wage-rates", "মজুরির হার"],
+  ["/blog", "দিনলিপি"],
+  ["/complaints", "সহায়তা"],
+];
+
 export default async function Header() {
   const supabase = await serverClient();
 
@@ -22,21 +31,40 @@ export default async function Header() {
   }
 
   return (
-    <header>
-      <Link href="/">লেবার মার্কেট প্লেস</Link>
-      <Link href="/jobs">কাজ</Link>
+    <header className="topbar">
+      <Link href="/" className="brand">
+        লেবার মার্কেট প্লেস
+      </Link>
 
-      {profile ? (
-        <>
-          <Link href="/dashboard">{profile.name}</Link>
-          <Logout />
-        </>
-      ) : (
-        <>
-          <Link href="/login">লগইন</Link>
-          <Link href="/register">নিবন্ধন</Link>
-        </>
-      )}
+      <ul className="menu">
+        {menuLinks.map(([href, label]) => (
+          <li key={href}>
+            <Link href={href}>{label}</Link>
+          </li>
+        ))}
+
+        {profile ? (
+          <>
+            <li>
+              <Link href="/dashboard">{profile.name}</Link>
+            </li>
+            <li>
+              <Logout />
+            </li>
+          </>
+        ) : (
+          <>
+            <li>
+              <Link href="/login">লগইন</Link>
+            </li>
+            <li>
+              <Link href="/register" className="btn btn-main">
+                নিবন্ধন
+              </Link>
+            </li>
+          </>
+        )}
+      </ul>
     </header>
   );
 }

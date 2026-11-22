@@ -15,7 +15,7 @@ export default async function PostJob() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, name, role, phone")
+    .select("id, name, role, phone, division, district, upazila")
     .eq("id", user.id)
     .maybeSingle();
 

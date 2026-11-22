@@ -4,18 +4,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
 
-export default function ApplicantActions({ id }) {
+export default function CloseJob({ id }) {
   const [message, setMessage] = useState("");
 
   const router = useRouter();
   const supabase = browserClient();
 
-  async function decide(newStatus) {
+  async function handleClick() {
     setMessage("অপেক্ষা করুন...");
 
     const { error } = await supabase
-      .from("applications")
-      .update({ status: newStatus })
+      .from("jobs")
+      .update({ status: "closed" })
       .eq("id", id);
 
     if (error) {
@@ -27,10 +27,11 @@ export default function ApplicantActions({ id }) {
   }
 
   return (
-    <div>
-      <button onClick={() => decide("accepted")}>নেব</button>
-      <button onClick={() => decide("rejected")}>নেব না</button>
-      <span>{message}</span>
+    <div className="mini-end">
+      <button type="button" className="btn btn-line btn-small" onClick={handleClick}>
+        কাজ বন্ধ করুন
+      </button>
+      <span className="dim">{message}</span>
     </div>
   );
 }

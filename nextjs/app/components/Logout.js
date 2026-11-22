@@ -13,5 +13,9 @@ export default function Logout() {
     router.refresh();
   }
 
-  return <button onClick={handleClick}>লগ আউট</button>;
+  return (
+    <button type="button" className="btn btn-line" onClick={handleClick}>
+      লগ আউট
+    </button>
+  );
 }

@@ -6,11 +6,13 @@ import { browserClient } from "../../lib/supabase-client";
 
 export default function ApplyButton({ jobId, profile }) {
   const [message, setMessage] = useState("");
+  const [kind, setKind] = useState("");
 
   const router = useRouter();
   const supabase = browserClient();
 
   async function handleClick() {
+    setKind("");
     setMessage("অপেক্ষা করুন...");
 
     const { error } = await supabase.from("applications").insert({
@@ -21,22 +23,35 @@ export default function ApplyButton({ jobId, profile }) {
     });
 
     if (error) {
-      if (error.code === "23505") {
-        setMessage("আপনি আগেই আবেদন করেছেন।");
-      } else {
-        setMessage("সমস্যা: " + error.message);
-      }
+      setKind("error");
+      setMessage(
+        error.code === "23505"
+          ? "আপনি আগেই আবেদন করেছেন।"
+          : "সমস্যা: " + error.message
+      );
       return;
     }
 
-    setMessage("আবেদন জমা হয়েছে।");
+    setKind("success");
+    setMessage("আবেদন জমা হয়েছে। নিয়োগদাতা এখন আপনাকে দেখতে পাবেন।");
     router.refresh();
   }
 
   return (
-    <div>
-      <button onClick={handleClick}>এই কাজে আবেদন করুন</button>
-      <p>{message}</p>
-    </div>
+    <>
+      <button
+        type="button"
+        className="btn btn-main btn-wide"
+        onClick={handleClick}
+      >
+        এই কাজে আবেদন করুন
+      </button>
+
+      {message && (
+        <div className={"msg " + kind} style={{ display: "block" }}>
+          {message}
+        </div>
+      )}
+    </>
   );
 }

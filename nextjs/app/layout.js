@@ -11,7 +11,9 @@ export default function RootLayout({ children }) {
       <body>
         <Header />
         <main>{children}</main>
-        <footer>লেবার মার্কেট প্লেস</footer>
+        <footer>
+          <p>লেবার মার্কেট প্লেস &mdash; ন্যায্য কাজের ন্যায্য মজুরি।</p>
+        </footer>
       </body>
     </html>
   );

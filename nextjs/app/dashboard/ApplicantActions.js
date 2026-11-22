@@ -27,10 +27,24 @@ export default function ApplicantActions({ id }) {
   }
 
   return (
-    <div>
-      <button onClick={() => decide("accepted")}>নেব</button>
-      <button onClick={() => decide("rejected")}>নেব না</button>
-      <span>{message}</span>
+    <div className="mini-end">
+      <button
+        type="button"
+        className="btn-small"
+        onClick={() => decide("accepted")}
+      >
+        নেব
+      </button>
+
+      <button
+        type="button"
+        className="btn btn-line btn-small"
+        onClick={() => decide("rejected")}
+      >
+        নেব না
+      </button>
+
+      <span className="dim">{message}</span>
     </div>
   );
 }
