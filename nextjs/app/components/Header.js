@@ -9,6 +9,7 @@ const menuLinks = [
   ["/wage-rates", "মজুরির হার"],
   ["/blog", "দিনলিপি"],
   ["/complaints", "সহায়তা"],
+  ["/about", "পরিচিতি"],
 ];
 
 export default async function Header() {

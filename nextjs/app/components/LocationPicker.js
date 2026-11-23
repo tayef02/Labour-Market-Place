@@ -1,10 +1,95 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { divisionList, upazilaList, allDivisions } from "../lib/locations";
+import { fetchDivisions, fetchDistricts } from "../lib/bdapis";
 
 export default function LocationPicker({ form, setForm }) {
-  const districts = form.division ? divisionList[form.division] || [] : [];
-  const upazilas = form.district ? upazilaList[form.district] || [] : [];
+  const [divisions, setDivisions] = useState(allDivisions);
+  const [districts, setDistricts] = useState([]);
+  const [upazilas, setUpazilas] = useState([]);
+  const [source, setSource] = useState("local");
+
+  useEffect(() => {
+    let alive = true;
+
+    fetchDivisions()
+      .then((names) => {
+        if (alive) {
+          setDivisions(names);
+          setSource("api");
+        }
+      })
+      .catch(() => {
+        if (alive) {
+          setDivisions(allDivisions);
+          setSource("local");
+        }
+      });
+
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+
+    if (!form.division) {
+      setDistricts([]);
+      setUpazilas([]);
+      return;
+    }
+
+    function useLocal() {
+      if (!alive) return;
+      setDistricts(divisionList[form.division] || []);
+      setSource("local");
+    }
+
+    fetchDistricts(form.division)
+      .then((out) => {
+        if (!alive) return;
+        setDistricts(out.names);
+        setUpazilas(out.upazilas[form.district] || []);
+        setSource("api");
+      })
+      .catch(useLocal);
+
+    return () => {
+      alive = false;
+    };
+  }, [form.division]);
+
+  useEffect(() => {
+    let alive = true;
+
+    if (!form.district) {
+      setUpazilas([]);
+      return;
+    }
+
+    if (source === "local") {
+      setUpazilas(upazilaList[form.district] || []);
+      return;
+    }
+
+    fetchDistricts(form.division)
+      .then((out) => {
+        if (!alive) return;
+        const list = out.upazilas[form.district] || [];
+        setUpazilas(list.length ? list : upazilaList[form.district] || []);
+      })
+      .catch(() => {
+        if (alive) {
+          setUpazilas(upazilaList[form.district] || []);
+        }
+      });
+
+    return () => {
+      alive = false;
+    };
+  }, [form.district]);
 
   function pickDivision(event) {
     setForm({
@@ -34,7 +119,7 @@ export default function LocationPicker({ form, setForm }) {
           required
         >
           <option value="">বিভাগ বেছে নিন</option>
-          {allDivisions.map((d) => (
+          {divisions.map((d) => (
             <option key={d} value={d}>
               {d}
             </option>
@@ -81,6 +166,12 @@ export default function LocationPicker({ form, setForm }) {
           </select>
         </div>
       </div>
+
+      <p className="note" style={{ marginTop: "-6px" }}>
+        {source === "api"
+          ? "ঠিকানা bdapis থেকে আনা হচ্ছে।"
+          : "bdapis এ পৌঁছানো যায়নি, সাইটের নিজের তালিকা ব্যবহার হচ্ছে।"}
+      </p>
     </>
   );
 }
