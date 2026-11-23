@@ -46,6 +46,11 @@ export default async function Header() {
 
         {profile ? (
           <>
+            {profile.role === "admin" && (
+              <li>
+                <Link href="/admin">অ্যাডমিন</Link>
+              </li>
+            )}
             <li>
               <Link href="/dashboard">{profile.name}</Link>
             </li>

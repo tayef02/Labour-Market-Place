@@ -24,6 +24,10 @@ export default async function Dashboard() {
     redirect("/login");
   }
 
+  if (profile.role === "admin") {
+    redirect("/admin");
+  }
+
   if (profile.role === "worker") {
     return <WorkerDashboard profile={profile} />;
   }
