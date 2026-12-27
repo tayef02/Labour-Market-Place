@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { allDistricts } from "../lib/locations";
+import { useT } from "./LangProvider";
 
 export default function DistrictPicker({ basePath, district, trade }) {
+  const t = useT();
   const router = useRouter();
 
   function change(event) {
@@ -18,9 +20,9 @@ export default function DistrictPicker({ basePath, district, trade }) {
 
   return (
     <div className="field" style={{ marginBottom: 0 }}>
-      <label htmlFor="districtPick">জেলা</label>
+      <label htmlFor="districtPick">{t("জেলা")}</label>
       <select id="districtPick" value={district} onChange={change}>
-        <option value="">সব জেলা</option>
+        <option value="">{t("সব জেলা")}</option>
         {allDistricts.map((d) => (
           <option key={d} value={d}>
             {d}

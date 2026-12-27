@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function RateWorker({ jobId, workerId, client }) {
   const [stars, setStars] = useState(5);
@@ -10,12 +11,13 @@ export default function RateWorker({ jobId, workerId, client }) {
   const [message, setMessage] = useState("");
   const [open, setOpen] = useState(false);
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setMessage("অপেক্ষা করুন...");
+    setMessage(t("অপেক্ষা করুন..."));
 
     const { error } = await supabase.from("ratings").insert({
       job_id: jobId,
@@ -29,13 +31,13 @@ export default function RateWorker({ jobId, workerId, client }) {
     if (error) {
       setMessage(
         error.code === "23505"
-          ? "এই কাজে আগেই রেটিং দিয়েছেন।"
-          : "সমস্যা: " + error.message
+          ? t("এই কাজে আগেই রেটিং দিয়েছেন।")
+          : t("সমস্যা:") + " " + error.message
       );
       return;
     }
 
-    setMessage("রেটিং জমা হয়েছে।");
+    setMessage(t("রেটিং জমা হয়েছে।"));
     router.refresh();
   }
 
@@ -47,7 +49,7 @@ export default function RateWorker({ jobId, workerId, client }) {
           className="btn-small"
           onClick={() => setOpen(true)}
         >
-          রেটিং দিন
+          {t("রেটিং দিন")}
         </button>
         <span className="dim">{message}</span>
       </div>
@@ -57,28 +59,28 @@ export default function RateWorker({ jobId, workerId, client }) {
   return (
     <form onSubmit={handleSubmit} style={{ marginTop: "10px" }}>
       <div className="field" style={{ marginBottom: "8px" }}>
-        <label>কত তারা</label>
+        <label>{t("কত তারা")}</label>
         <select value={stars} onChange={(e) => setStars(e.target.value)}>
-          <option value="5">৫ — খুব ভালো</option>
-          <option value="4">৪ — ভালো</option>
-          <option value="3">৩ — মোটামুটি</option>
-          <option value="2">২ — ভালো নয়</option>
-          <option value="1">১ — খারাপ</option>
+          <option value="5">{t("৫ — খুব ভালো")}</option>
+          <option value="4">{t("৪ — ভালো")}</option>
+          <option value="3">{t("৩ — মোটামুটি")}</option>
+          <option value="2">{t("২ — ভালো নয়")}</option>
+          <option value="1">{t("১ — খারাপ")}</option>
         </select>
       </div>
 
       <div className="field" style={{ marginBottom: "8px" }}>
-        <label>এক লাইনে মন্তব্য</label>
+        <label>{t("এক লাইনে মন্তব্য")}</label>
         <input
           type="text"
-          placeholder="সময়মতো এসেছে, কাজ পরিষ্কার"
+          placeholder={t("সময়মতো এসেছে, কাজ পরিষ্কার")}
           value={comment}
           onChange={(e) => setComment(e.target.value)}
         />
       </div>
 
       <button type="submit" className="btn-small">
-        জমা দিন
+        {t("জমা দিন")}
       </button>
 
       <span className="dim"> {message}</span>

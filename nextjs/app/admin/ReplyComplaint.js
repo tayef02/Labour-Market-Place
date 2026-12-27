@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function ReplyComplaint({ id, reply }) {
   const [text, setText] = useState(reply || "");
   const [message, setMessage] = useState("");
   const [open, setOpen] = useState(false);
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
@@ -34,10 +36,10 @@ export default function ReplyComplaint({ id, reply }) {
   if (!open) {
     return (
       <>
-        {reply ? <p>{reply}</p> : <span className="dim">উত্তর দেওয়া হয়নি</span>}
+        {reply ? <p>{reply}</p> : <span className="dim">{t("উত্তর দেওয়া হয়নি")}</span>}
         <br />
         <button type="button" className="btn-small" onClick={() => setOpen(true)}>
-          {reply ? "বদলান" : "উত্তর দিন"}
+          {reply ? t("বদলান") : t("উত্তর দিন")}
         </button>
       </>
     );
@@ -48,7 +50,7 @@ export default function ReplyComplaint({ id, reply }) {
       <div className="field" style={{ marginBottom: "8px" }}>
         <textarea
           rows="3"
-          placeholder="উত্তর লিখুন"
+          placeholder={t("উত্তর লিখুন")}
           value={text}
           onChange={(e) => setText(e.target.value)}
           required
@@ -56,7 +58,7 @@ export default function ReplyComplaint({ id, reply }) {
       </div>
 
       <button type="submit" className="btn-small">
-        পাঠান
+        {t("পাঠান")}
       </button>
 
       <button
@@ -64,7 +66,7 @@ export default function ReplyComplaint({ id, reply }) {
         className="btn btn-line btn-small"
         onClick={() => setOpen(false)}
       >
-        বাদ
+        {t("বাদ")}
       </button>
 
       <span className="dim"> {message}</span>

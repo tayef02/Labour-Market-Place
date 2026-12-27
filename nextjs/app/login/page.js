@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function Login() {
   const [phone, setPhone] = useState("");
@@ -11,13 +12,14 @@ export default function Login() {
   const [message, setMessage] = useState("");
   const [kind, setKind] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
   async function handleSubmit(event) {
     event.preventDefault();
     setKind("");
-    setMessage("অপেক্ষা করুন...");
+    setMessage(t("অপেক্ষা করুন..."));
 
     const { error } = await supabase.auth.signInWithPassword({
       email: phone + "@labourmarket.com",
@@ -26,7 +28,7 @@ export default function Login() {
 
     if (error) {
       setKind("error");
-      setMessage("ফোন নম্বর বা পাসওয়ার্ড ভুল।");
+      setMessage(t("ফোন নম্বর বা পাসওয়ার্ড ভুল।"));
       return;
     }
 
@@ -38,8 +40,8 @@ export default function Login() {
     <section className="signin">
       <div className="narrow">
         <div className="panel">
-          <h2>লগইন</h2>
-          <p className="note">ফোন নম্বর আর পাসওয়ার্ড দিন।</p>
+          <h2>{t("লগইন")}</h2>
+          <p className="note">{t("ফোন নম্বর আর পাসওয়ার্ড দিন।")}</p>
 
           {message && (
             <div className={"msg " + kind} style={{ display: "block" }}>
@@ -49,7 +51,7 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} style={{ marginTop: "18px" }}>
             <div className="field">
-              <label htmlFor="phone">ফোন নম্বর</label>
+              <label htmlFor="phone">{t("ফোন নম্বর")}</label>
               <input
                 type="tel"
                 id="phone"
@@ -61,11 +63,11 @@ export default function Login() {
             </div>
 
             <div className="field">
-              <label htmlFor="password">পাসওয়ার্ড</label>
+              <label htmlFor="password">{t("পাসওয়ার্ড")}</label>
               <input
                 type="password"
                 id="password"
-                placeholder="আপনার পাসওয়ার্ড"
+                placeholder={t("আপনার পাসওয়ার্ড")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -73,13 +75,13 @@ export default function Login() {
             </div>
 
             <button type="submit" className="btn btn-main btn-wide">
-              লগইন
+              {t("লগইন")}
             </button>
           </form>
         </div>
 
         <p className="under">
-          অ্যাকাউন্ট নেই? <Link href="/register">নিবন্ধন করুন</Link>
+          {t("অ্যাকাউন্ট নেই?")} <Link href="/register">{t("নিবন্ধন করুন")}</Link>
         </p>
       </div>
     </section>

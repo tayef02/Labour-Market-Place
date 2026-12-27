@@ -2116,3 +2116,31 @@ footer {
     border-radius: 999px;
     cursor: pointer;
 }
+
+/* ===== NID card reader on the register page ===== */
+.nid-box {
+    margin: 4px 0 22px 0;
+    padding: 18px 18px 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--tint);
+}
+
+.nid-box h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.nid-box .note {
+    margin: 6px 0 0 0;
+}
+
+.nid-box .shots {
+    margin-bottom: 14px;
+}
+
+.nid-box .vstat {
+    margin-top: 12px;
+}

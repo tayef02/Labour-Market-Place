@@ -6,12 +6,15 @@ import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
 import LocationPicker from "../components/LocationPicker";
 import { tradeList } from "../lib/icons";
+import { useT } from "../components/LangProvider";
+import NidReader from "./NidReader";
 
 export default function Register() {
   const [form, setForm] = useState({
     role: "worker",
     name: "",
     phone: "",
+    nid: "",
     division: "",
     district: "",
     upazila: "",
@@ -27,6 +30,7 @@ export default function Register() {
   const [message, setMessage] = useState("");
   const [kind, setKind] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
@@ -43,21 +47,21 @@ export default function Register() {
     event.preventDefault();
 
     if (form.phone.length !== 11) {
-      say("ফোন নম্বর ১১ ডিজিটের হতে হবে।", "error");
+      say(t("ফোন নম্বর ১১ ডিজিটের হতে হবে।"), "error");
       return;
     }
 
     if (password.length < 6) {
-      say("পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।", "error");
+      say(t("পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।"), "error");
       return;
     }
 
     if (password !== confirm) {
-      say("দুইটা পাসওয়ার্ড এক নয়।", "error");
+      say(t("দুইটা পাসওয়ার্ড এক নয়।"), "error");
       return;
     }
 
-    say("অপেক্ষা করুন...", "");
+    say(t("অপেক্ষা করুন..."), "");
 
     const { error } = await supabase.auth.signUp({
       email: form.phone + "@labourmarket.com",
@@ -66,6 +70,7 @@ export default function Register() {
         data: {
           name: form.name,
           phone: form.phone,
+          nid: form.nid,
           role: form.role,
           division: form.division,
           district: form.district,
@@ -83,11 +88,11 @@ export default function Register() {
     });
 
     if (error) {
-      say("অ্যাকাউন্ট তৈরি হয়নি: " + error.message, "error");
+      say(t("অ্যাকাউন্ট তৈরি হয়নি:") + " " + error.message, "error");
       return;
     }
 
-    say("অ্যাকাউন্ট হয়ে গেছে।", "success");
+    say(t("অ্যাকাউন্ট হয়ে গেছে।"), "success");
     router.push("/");
     router.refresh();
   }
@@ -96,9 +101,9 @@ export default function Register() {
     <section className="signin">
       <div className="narrow" style={{ maxWidth: "560px" }}>
         <div className="panel">
-          <h2>অ্যাকাউন্ট খুলুন</h2>
+          <h2>{t("অ্যাকাউন্ট খুলুন")}</h2>
           <p className="note">
-            একবার পূরণ করুন। এরপর শুধু ফোন নম্বর দিয়েই লগইন করতে পারবেন।
+            {t("একবার পূরণ করুন। এরপর শুধু ফোন নম্বর দিয়েই লগইন করতে পারবেন।")}
           </p>
 
           {message && (
@@ -109,25 +114,25 @@ export default function Register() {
 
           <form onSubmit={handleSubmit} style={{ marginTop: "20px" }}>
             <div className="field">
-              <label htmlFor="role">আমি এসেছি</label>
+              <label htmlFor="role">{t("আমি এসেছি")}</label>
               <select
                 id="role"
                 name="role"
                 value={form.role}
                 onChange={change}
               >
-                <option value="worker">কাজ করতে। কাজ খুঁজছি।</option>
-                <option value="client">শ্রমিক নিতে। লোক দরকার।</option>
+                <option value="worker">{t("কাজ করতে। কাজ খুঁজছি।")}</option>
+                <option value="client">{t("শ্রমিক নিতে। লোক দরকার।")}</option>
               </select>
             </div>
 
             <div className="field">
-              <label htmlFor="name">পুরো নাম</label>
+              <label htmlFor="name">{t("পুরো নাম")}</label>
               <input
                 type="text"
                 id="name"
                 name="name"
-                placeholder="আপনার পুরো নাম"
+                placeholder={t("আপনার পুরো নাম")}
                 value={form.name}
                 onChange={change}
                 required
@@ -135,7 +140,7 @@ export default function Register() {
             </div>
 
             <div className="field">
-              <label htmlFor="phone">ফোন নম্বর</label>
+              <label htmlFor="phone">{t("ফোন নম্বর")}</label>
               <input
                 type="tel"
                 id="phone"
@@ -147,11 +152,25 @@ export default function Register() {
               />
             </div>
 
+            <div className="field">
+              <label htmlFor="nid">{t("NID নম্বর")}</label>
+              <input
+                type="text"
+                id="nid"
+                name="nid"
+                placeholder={t("লাগবে না, বা কার্ড থেকে পড়া হবে")}
+                value={form.nid}
+                onChange={change}
+              />
+            </div>
+
+            <NidReader form={form} setForm={setForm} />
+
             <LocationPicker form={form} setForm={setForm} />
 
             <div className="two">
               <div className="field">
-                <label htmlFor="union_name">ইউনিয়ন বা ওয়ার্ড</label>
+                <label htmlFor="union_name">{t("ইউনিয়ন বা ওয়ার্ড")}</label>
                 <input
                   type="text"
                   id="union_name"
@@ -162,12 +181,12 @@ export default function Register() {
               </div>
 
               <div className="field">
-                <label htmlFor="exact_location">ঠিক কোথায়</label>
+                <label htmlFor="exact_location">{t("ঠিক কোথায়")}</label>
                 <input
                   type="text"
                   id="exact_location"
                   name="exact_location"
-                  placeholder="গ্রাম, রাস্তা বা পরিচিত কিছু"
+                  placeholder={t("গ্রাম, রাস্তা বা পরিচিত কিছু")}
                   value={form.exact_location}
                   onChange={change}
                 />
@@ -178,7 +197,7 @@ export default function Register() {
               <>
                 <div className="two">
                   <div className="field">
-                    <label htmlFor="skill">আপনি কোন কাজ করেন</label>
+                    <label htmlFor="skill">{t("আপনি কোন কাজ করেন")}</label>
                     <select
                       id="skill"
                       name="skill"
@@ -194,7 +213,7 @@ export default function Register() {
                   </div>
 
                   <div className="field">
-                    <label htmlFor="daily_rate">দৈনিক কত নেন</label>
+                    <label htmlFor="daily_rate">{t("দৈনিক কত নেন")}</label>
                     <input
                       type="number"
                       id="daily_rate"
@@ -207,12 +226,12 @@ export default function Register() {
                 </div>
 
                 <div className="field">
-                  <label htmlFor="about">নিজের সম্পর্কে</label>
+                  <label htmlFor="about">{t("নিজের সম্পর্কে")}</label>
                   <textarea
                     id="about"
                     name="about"
                     rows="3"
-                    placeholder="কত বছর ধরে কাজ করেন, কী কী পারেন"
+                    placeholder={t("কত বছর ধরে কাজ করেন, কী কী পারেন")}
                     value={form.about}
                     onChange={change}
                   ></textarea>
@@ -222,11 +241,11 @@ export default function Register() {
 
             <div className="two">
               <div className="field">
-                <label htmlFor="password">পাসওয়ার্ড</label>
+                <label htmlFor="password">{t("পাসওয়ার্ড")}</label>
                 <input
                   type="password"
                   id="password"
-                  placeholder="৬ অক্ষর বা বেশি"
+                  placeholder={t("৬ অক্ষর বা বেশি")}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -234,11 +253,11 @@ export default function Register() {
               </div>
 
               <div className="field">
-                <label htmlFor="confirm">আবার লিখুন</label>
+                <label htmlFor="confirm">{t("আবার লিখুন")}</label>
                 <input
                   type="password"
                   id="confirm"
-                  placeholder="একই পাসওয়ার্ড"
+                  placeholder={t("একই পাসওয়ার্ড")}
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   required
@@ -247,13 +266,13 @@ export default function Register() {
             </div>
 
             <button type="submit" className="btn btn-main btn-wide">
-              অ্যাকাউন্ট খুলুন
+              {t("অ্যাকাউন্ট খুলুন")}
             </button>
           </form>
         </div>
 
         <p className="under">
-          আগে থেকেই আছে? <Link href="/login">লগইন করুন</Link>
+          {t("আগে থেকেই আছে?")} <Link href="/login">{t("লগইন করুন")}</Link>
         </p>
       </div>
     </section>

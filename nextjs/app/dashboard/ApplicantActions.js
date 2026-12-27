@@ -3,15 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function ApplicantActions({ id }) {
   const [message, setMessage] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
   async function decide(newStatus) {
-    setMessage("অপেক্ষা করুন...");
+    setMessage(t("অপেক্ষা করুন..."));
 
     const { error } = await supabase
       .from("applications")
@@ -19,7 +21,7 @@ export default function ApplicantActions({ id }) {
       .eq("id", id);
 
     if (error) {
-      setMessage("সমস্যা: " + error.message);
+      setMessage(t("সমস্যা:") + " " + error.message);
       return;
     }
 
@@ -28,12 +30,8 @@ export default function ApplicantActions({ id }) {
 
   return (
     <div className="mini-end">
-      <button
-        type="button"
-        className="btn-small"
-        onClick={() => decide("accepted")}
-      >
-        নেব
+      <button type="button" className="btn-small" onClick={() => decide("accepted")}>
+        {t("নেব")}
       </button>
 
       <button
@@ -41,7 +39,7 @@ export default function ApplicantActions({ id }) {
         className="btn btn-line btn-small"
         onClick={() => decide("rejected")}
       >
-        নেব না
+        {t("নেব না")}
       </button>
 
       <span className="dim">{message}</span>

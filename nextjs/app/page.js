@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { supabase } from "./lib/supabase";
 import { Icon, tradeList, money, area } from "./lib/icons";
+import { getT } from "./lib/lang-server";
 
 async function countRows(table, column, value) {
   const result = await supabase
@@ -12,6 +13,7 @@ async function countRows(table, column, value) {
 }
 
 export default async function Home() {
+  const t = await getT();
   const workers = await countRows("profiles", "role", "worker");
   const clients = await countRows("profiles", "role", "client");
   const openJobs = await countRows("jobs", "status", "open");
@@ -43,17 +45,19 @@ export default async function Home() {
       <section className="hero">
         <div className="hero-inner">
           <div className="hero-words">
-            <p className="kicker">{openJobs} টি কাজ এখন খোলা</p>
+            <p className="kicker">
+              {openJobs} {t("টি কাজ এখন খোলা")}
+            </p>
 
             <h1>
-              আজ কাজ আছে।
+              {t("আজ কাজ আছে।")}
               <br />
-              <em>মজুরিও আগেই ঠিক করা।</em>
+              <em>{t("মজুরিও আগেই ঠিক করা।")}</em>
             </h1>
 
             <p className="hero-sub">
-              নিয়োগদাতা কাজ আর দৈনিক মজুরি লিখে দেন। শ্রমিক দেখে, আবেদন করে,
-              ফোনে কথা বলে। মাঝখানে কেউ মজুরির ভাগ নেয় না।
+              {t("নিয়োগদাতা কাজ আর দৈনিক মজুরি লিখে দেন। শ্রমিক দেখে, আবেদন করে,")}{" "}
+              {t("ফোনে কথা বলে। মাঝখানে কেউ মজুরির ভাগ নেয় না।")}
             </p>
 
             <div className="hero-go">
@@ -62,8 +66,8 @@ export default async function Home() {
                   <Icon name="worker" size={40} color="#1B5CFF" />
                 </span>
                 <span>
-                  <b>আমি কাজ খুঁজছি</b>
-                  <span>কোথায় কাজ আছে, কত মজুরি</span>
+                  <b>{t("আমি কাজ খুঁজছি")}</b>
+                  <span>{t("কোথায় কাজ আছে, কত মজুরি")}</span>
                 </span>
               </Link>
 
@@ -72,8 +76,8 @@ export default async function Home() {
                   <Icon name="boss" size={40} color="#1B5CFF" />
                 </span>
                 <span>
-                  <b>আমার শ্রমিক দরকার</b>
-                  <span>কাজ পোস্ট করুন</span>
+                  <b>{t("আমার শ্রমিক দরকার")}</b>
+                  <span>{t("কাজ পোস্ট করুন")}</span>
                 </span>
               </Link>
             </div>
@@ -89,17 +93,17 @@ export default async function Home() {
         <div className="market-head">
           <div>
             <h2 className="title" style={{ marginBottom: 0 }}>
-              আজকের বাজার
+              {t("আজকের বাজার")}
             </h2>
-            <p className="note">এখন যে কাজগুলো খোলা আছে</p>
+            <p className="note">{t("এখন যে কাজগুলো খোলা আছে")}</p>
           </div>
-          <Link href="/jobs">সব কাজ দেখুন</Link>
+          <Link href="/jobs">{t("সব কাজ দেখুন")}</Link>
         </div>
 
         <div className="market">
           {(!board || board.length === 0) && (
             <p className="loading" style={{ padding: "18px 20px" }}>
-              এখন কোনো খোলা কাজ নেই।
+              {t("এখন কোনো খোলা কাজ নেই।")}
             </p>
           )}
 
@@ -110,7 +114,7 @@ export default async function Home() {
 
                 <div className="who-job">
                   <b>
-                    {j.job_type} &middot; {j.workers_needed || 1} জন
+                    {j.job_type} &middot; {j.workers_needed || 1} {t("জন")}
                   </b>
                   <span>{area(j)}</span>
                 </div>
@@ -118,14 +122,14 @@ export default async function Home() {
                 <div className="rate">{money(j.wage)}</div>
 
                 <Link href={`/jobs/${j.id}`} className="btn-small">
-                  দেখুন
+                  {t("দেখুন")}
                 </Link>
               </div>
             ))}
         </div>
 
         <h2 className="title" style={{ marginTop: "38px" }}>
-          কোন কাজ খুঁজছেন?
+          {t("কোন কাজ খুঁজছেন?")}
         </h2>
 
         <div className="trade-grid">
@@ -136,7 +140,7 @@ export default async function Home() {
               <span>
                 {totals[trade]
                   ? money(Math.round(totals[trade].sum / totals[trade].count)) +
-                    " গড়"
+                    " " + t("গড়")
                   : ""}
               </span>
             </Link>
@@ -144,48 +148,48 @@ export default async function Home() {
         </div>
 
         <h2 className="title" style={{ marginTop: "38px" }}>
-          আজকের হিসাব
+          {t("আজকের হিসাব")}
         </h2>
 
         <div className="tiles">
           <div className="tile">
             <b>{workers}</b>
-            <span>নিবন্ধিত শ্রমিক</span>
+            <span>{t("নিবন্ধিত শ্রমিক")}</span>
           </div>
           <div className="tile">
             <b>{clients}</b>
-            <span>নিয়োগদাতা</span>
+            <span>{t("নিয়োগদাতা")}</span>
           </div>
           <div className="tile">
             <b>{openJobs}</b>
-            <span>এখন খোলা কাজ</span>
+            <span>{t("এখন খোলা কাজ")}</span>
           </div>
           <div className="tile">
             <b>{doneJobs}</b>
-            <span>শেষ হওয়া কাজ</span>
+            <span>{t("শেষ হওয়া কাজ")}</span>
           </div>
         </div>
 
         <h2 className="title" style={{ marginTop: "38px" }}>
-          কীভাবে কাজ করে
+          {t("কীভাবে কাজ করে")}
         </h2>
 
         <div className="steps">
           <div className="step">
-            <h3>অ্যাকাউন্ট খুলুন</h3>
-            <p>শ্রমিক হিসেবে, নয়তো নিয়োগদাতা হিসেবে নাম লেখান।</p>
+            <h3>{t("অ্যাকাউন্ট খুলুন")}</h3>
+            <p>{t("শ্রমিক হিসেবে, নয়তো নিয়োগদাতা হিসেবে নাম লেখান।")}</p>
           </div>
           <div className="step">
-            <h3>পোস্ট করুন বা আবেদন করুন</h3>
-            <p>নিয়োগদাতা কাজ আর মজুরি লেখেন। শ্রমিক পছন্দমতো আবেদন করে।</p>
+            <h3>{t("পোস্ট করুন বা আবেদন করুন")}</h3>
+            <p>{t("নিয়োগদাতা কাজ আর মজুরি লেখেন। শ্রমিক পছন্দমতো আবেদন করে।")}</p>
           </div>
           <div className="step">
-            <h3>রাজি হয়ে কাজ শুরু</h3>
-            <p>নিয়োগদাতা শ্রমিক বেছে নেন, ফোনে কথা হয়, কাজ শুরু।</p>
+            <h3>{t("রাজি হয়ে কাজ শুরু")}</h3>
+            <p>{t("নিয়োগদাতা শ্রমিক বেছে নেন, ফোনে কথা হয়, কাজ শুরু।")}</p>
           </div>
           <div className="step">
-            <h3>একে অপরকে রেটিং</h3>
-            <p>কাজ শেষে রেটিং দেওয়া হয়, ভালো কাজের লোক আলাদা করে চেনা যায়।</p>
+            <h3>{t("একে অপরকে রেটিং")}</h3>
+            <p>{t("কাজ শেষে রেটিং দেওয়া হয়, ভালো কাজের লোক আলাদা করে চেনা যায়।")}</p>
           </div>
         </div>
       </div>

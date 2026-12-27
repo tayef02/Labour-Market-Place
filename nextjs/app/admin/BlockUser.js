@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function BlockUser({ id, active }) {
   const [message, setMessage] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
@@ -30,7 +32,7 @@ export default function BlockUser({ id, active }) {
   return (
     <>
       <button type="button" className="btn-small" onClick={handleClick}>
-        {active ? "ব্লক করুন" : "খুলে দিন"}
+        {active ? t("ব্লক করুন") : t("খুলে দিন")}
       </button>
       <span className="dim"> {message}</span>
     </>

@@ -1,6 +1,7 @@
 import { supabase } from "../lib/supabase";
 import DistrictPicker from "../components/DistrictPicker";
 import { Icon, money } from "../lib/icons";
+import { getT } from "../lib/lang-server";
 
 function groupByTrade(rows) {
   const box = {};
@@ -34,6 +35,7 @@ function groupByTrade(rows) {
 
 export default async function WageRates({ searchParams }) {
   const params = await searchParams;
+  const t = await getT();
   const district = params.district || "";
 
   let query = supabase.from("jobs").select("job_type, wage");
@@ -55,9 +57,9 @@ export default async function WageRates({ searchParams }) {
   return (
     <>
       <section className="page-top">
-        <h1>মজুরির হার</h1>
+        <h1>{t("মজুরির হার")}</h1>
         <p>
-          এই সাইটে পোস্ট হওয়া কাজ থেকে হিসাব করা — নিয়োগদাতারা আসলে কত দিচ্ছেন।
+          {t("এই সাইটে পোস্ট হওয়া কাজ থেকে হিসাব করা — নিয়োগদাতারা আসলে কত দিচ্ছেন।")}
         </p>
       </section>
 
@@ -69,21 +71,23 @@ export default async function WageRates({ searchParams }) {
         <p className="dim">
           {rows.length === 0
             ? ""
-            : rows.length + " টি কাজের পোস্ট থেকে হিসাব করা"}
+            : rows.length + " " + t("টি কাজের পোস্ট থেকে হিসাব করা")}
         </p>
 
         <div className="panel">
           <div className="range-key">
             <span>
-              <i className="k-band"></i>সবচেয়ে কম থেকে সবচেয়ে বেশি
+              <i className="k-band"></i>
+              {t("সবচেয়ে কম থেকে সবচেয়ে বেশি")}
             </span>
             <span>
-              <i className="k-avg"></i>গড়
+              <i className="k-avg"></i>
+              {t("গড়")}
             </span>
           </div>
 
           {list.length === 0 ? (
-            <p className="empty">এখানে এখনো কোনো কাজ পোস্ট হয়নি।</p>
+            <p className="empty">{t("এখানে এখনো কোনো কাজ পোস্ট হয়নি।")}</p>
           ) : (
             list.map((r) => {
               const left = (r.low / topWage) * 100;
@@ -108,14 +112,16 @@ export default async function WageRates({ searchParams }) {
                   </div>
 
                   <span className="num range-end">{money(r.average)}</span>
-                  <span className="range-count">{r.count} টি পোস্ট</span>
+                  <span className="range-count">
+                    {r.count} {t("টি পোস্ট")}
+                  </span>
                 </div>
               );
             })
           )}
 
           <p className="note">
-            দৈনিক মজুরি, টাকায়। এটা একটা ধারণা, বাঁধা দাম নয়।
+            {t("দৈনিক মজুরি, টাকায়। এটা একটা ধারণা, বাঁধা দাম নয়।")}
           </p>
         </div>
       </div>

@@ -1,19 +1,31 @@
 import "./globals.css";
 import Header from "./components/Header";
+import { LangProvider } from "./components/LangProvider";
+import { getLang } from "./lib/lang-server";
+import { makeT } from "./lib/lang";
 
-export const metadata = {
-  title: "লেবার মার্কেট প্লেস",
-};
+export async function generateMetadata() {
+  const lang = await getLang();
 
-export default function RootLayout({ children }) {
+  return {
+    title: makeT(lang)("লেবার মার্কেট প্লেস"),
+  };
+}
+
+export default async function RootLayout({ children }) {
+  const lang = await getLang();
+  const t = makeT(lang);
+
   return (
-    <html lang="bn">
+    <html lang={lang}>
       <body>
-        <Header />
-        <main>{children}</main>
-        <footer>
-          <p>লেবার মার্কেট প্লেস &mdash; ন্যায্য কাজের ন্যায্য মজুরি।</p>
-        </footer>
+        <LangProvider lang={lang}>
+          <Header />
+          <main>{children}</main>
+          <footer>
+            <p>{t("লেবার মার্কেট প্লেস — ন্যায্য কাজের ন্যায্য মজুরি।")}</p>
+          </footer>
+        </LangProvider>
       </body>
     </html>
   );

@@ -4,9 +4,11 @@ import { Icon, money, area } from "../lib/icons";
 import ApplicantActions from "./ApplicantActions";
 import CloseJob from "./CloseJob";
 import RateWorker from "./RateWorker";
+import { getT } from "../lib/lang-server";
 
 export default async function ClientDashboard({ profile }) {
   const supabase = await serverClient();
+  const t = await getT();
 
   const { data: jobs } = await supabase
     .from("jobs")
@@ -57,25 +59,25 @@ export default async function ClientDashboard({ profile }) {
 
           <div className="who">
             <b>{profile.name}</b>
-            <span>নিয়োগদাতা</span>
+            <span>{t("নিয়োগদাতা")}</span>
           </div>
 
           <div className="who-stats">
             <div>
               <b className="hot">{myJobs.length}</b>
-              <span>পোস্ট করা কাজ</span>
+              <span>{t("পোস্ট করা কাজ")}</span>
             </div>
             <div>
               <b>{waiting.length}</b>
-              <span>সিদ্ধান্ত বাকি</span>
+              <span>{t("সিদ্ধান্ত বাকি")}</span>
             </div>
             <div>
               <b>{hired.length}</b>
-              <span>চলমান</span>
+              <span>{t("চলমান")}</span>
             </div>
             <div>
               <b>{toRate.length}</b>
-              <span>রেটিং বাকি</span>
+              <span>{t("রেটিং বাকি")}</span>
             </div>
           </div>
         </div>
@@ -85,24 +87,24 @@ export default async function ClientDashboard({ profile }) {
         <div className="market-head">
           <div>
             <h2 className="title" style={{ marginBottom: 0 }}>
-              আমার কাজ
+              {t("আমার কাজ")}
             </h2>
-            <p className="note">যা পোস্ট করেছেন আর কারা আবেদন করেছেন</p>
+            <p className="note">{t("যা পোস্ট করেছেন আর কারা আবেদন করেছেন")}</p>
           </div>
           <Link href="/post-job" className="btn btn-main">
-            নতুন কাজ পোস্ট করুন
+            {t("নতুন কাজ পোস্ট করুন")}
           </Link>
         </div>
 
         <div className="pipe">
           <div className="lane">
             <div className="lane-top">
-              <b>পোস্ট করা কাজ</b>
+              <b>{t("পোস্ট করা কাজ")}</b>
               <span>{myJobs.length}</span>
             </div>
             <div className="lane-body">
               {myJobs.length === 0 ? (
-                <p className="empty">এখনো কিছু পোস্ট করেননি।</p>
+                <p className="empty">{t("এখনো কিছু পোস্ট করেননি।")}</p>
               ) : (
                 myJobs.map((j) => (
                   <div className="mini" key={j.id}>
@@ -116,7 +118,7 @@ export default async function ClientDashboard({ profile }) {
                     <div className="mini-end">
                       <span className="num">{money(j.wage)}</span>
                       {j.status === "closed" && (
-                        <span className="stamp off">শেষ</span>
+                        <span className="stamp off">{t("শেষ")}</span>
                       )}
                     </div>
                     {j.status === "open" && <CloseJob id={j.id} />}
@@ -128,12 +130,12 @@ export default async function ClientDashboard({ profile }) {
 
           <div className="lane">
             <div className="lane-top">
-              <b>সিদ্ধান্ত বাকি</b>
+              <b>{t("সিদ্ধান্ত বাকি")}</b>
               <span>{waiting.length}</span>
             </div>
             <div className="lane-body">
               {waiting.length === 0 ? (
-                <p className="empty">এখনো কেউ আবেদন করেনি।</p>
+                <p className="empty">{t("এখনো কেউ আবেদন করেনি।")}</p>
               ) : (
                 waiting.map((a) => (
                   <div className="mini" key={a.id}>
@@ -151,12 +153,12 @@ export default async function ClientDashboard({ profile }) {
 
           <div className="lane">
             <div className="lane-top">
-              <b>চলমান</b>
+              <b>{t("চলমান")}</b>
               <span>{hired.length}</span>
             </div>
             <div className="lane-body">
               {hired.length === 0 ? (
-                <p className="empty">কিছু নেই।</p>
+                <p className="empty">{t("কিছু নেই।")}</p>
               ) : (
                 hired.map((a) => (
                   <div className="mini" key={a.id}>
@@ -175,13 +177,13 @@ export default async function ClientDashboard({ profile }) {
 
           <div className="lane">
             <div className="lane-top">
-              <b>রেটিং দিন</b>
+              <b>{t("রেটিং দিন")}</b>
               <span>{toRate.length}</span>
             </div>
             <div className="lane-body">
               {toRate.length === 0 ? (
                 <p className="empty">
-                  কাজ বন্ধ করলে এখানে রেটিং দেওয়ার সুযোগ আসবে।
+                  {t("কাজ বন্ধ করলে এখানে রেটিং দেওয়ার সুযোগ আসবে।")}
                 </p>
               ) : (
                 toRate.map((a) => (

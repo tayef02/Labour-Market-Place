@@ -3,15 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function CloseJob({ id }) {
   const [message, setMessage] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
   async function handleClick() {
-    setMessage("অপেক্ষা করুন...");
+    setMessage(t("অপেক্ষা করুন..."));
 
     const { error } = await supabase
       .from("jobs")
@@ -19,7 +21,7 @@ export default function CloseJob({ id }) {
       .eq("id", id);
 
     if (error) {
-      setMessage("সমস্যা: " + error.message);
+      setMessage(t("সমস্যা:") + " " + error.message);
       return;
     }
 
@@ -29,7 +31,7 @@ export default function CloseJob({ id }) {
   return (
     <div className="mini-end">
       <button type="button" className="btn btn-line btn-small" onClick={handleClick}>
-        কাজ বন্ধ করুন
+        {t("কাজ বন্ধ করুন")}
       </button>
       <span className="dim">{message}</span>
     </div>

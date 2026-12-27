@@ -9,9 +9,11 @@ import {
   money,
   area,
 } from "../lib/icons";
+import { getT } from "../lib/lang-server";
 
 export default async function FindWorkers({ searchParams }) {
   const params = await searchParams;
+  const t = await getT();
   const trade = params.trade || "";
   const district = params.district || "";
 
@@ -67,8 +69,8 @@ export default async function FindWorkers({ searchParams }) {
   return (
     <>
       <section className="page-top">
-        <h1>শ্রমিক খুঁজুন</h1>
-        <p>কোনো একটা কাজের ছবিতে চাপ দিলে শুধু সেই কাজের লোক দেখাবে।</p>
+        <h1>{t("শ্রমিক খুঁজুন")}</h1>
+        <p>{t("কোনো একটা কাজের ছবিতে চাপ দিলে শুধু সেই কাজের লোক দেখাবে।")}</p>
       </section>
 
       <div className="wrap">
@@ -99,8 +101,8 @@ export default async function FindWorkers({ searchParams }) {
 
         <p className="dim">
           {rows.length === 0
-            ? "কোনো শ্রমিক পাওয়া যায়নি। খোঁজ আরেকটু বড় করুন।"
-            : rows.length + " জন শ্রমিক পাওয়া গেছে"}
+            ? t("কোনো শ্রমিক পাওয়া যায়নি। খোঁজ আরেকটু বড় করুন।")
+            : rows.length + " " + t("জন শ্রমিক পাওয়া গেছে")}
         </p>
 
         <div className="cards">
@@ -109,7 +111,7 @@ export default async function FindWorkers({ searchParams }) {
               <div className="card-body">
                 <p className="trade">
                   <Icon name={w.skill} size={16} color="#1B5CFF" />
-                  {w.skill || "কাজ লেখা নেই"}
+                  {w.skill || t("কাজ লেখা নেই")}
                 </p>
 
                 <h3>{w.name}</h3>
@@ -120,7 +122,7 @@ export default async function FindWorkers({ searchParams }) {
                     <StarBar score={scores[w.id]} />
                   </li>
                   <li>
-                    {user ? w.phone : <Link href="/login">দেখতে লগইন করুন</Link>}
+                    {user ? w.phone : <Link href="/login">{t("দেখতে লগইন করুন")}</Link>}
                   </li>
                 </ul>
 
@@ -134,7 +136,7 @@ export default async function FindWorkers({ searchParams }) {
               <div className="card-end">
                 <div className="wage">
                   {w.daily_rate ? money(w.daily_rate) : "-"}
-                  <small>প্রতিদিন</small>
+                  <small>{t("প্রতিদিন")}</small>
                 </div>
               </div>
             </div>

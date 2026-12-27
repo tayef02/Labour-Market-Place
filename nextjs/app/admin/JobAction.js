@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "../components/LangProvider";
 
 export default function JobAction({ id, status }) {
   const [message, setMessage] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
@@ -35,7 +37,7 @@ export default function JobAction({ id, status }) {
           className="btn-small"
           onClick={() => setStatus("open")}
         >
-          অনুমোদন
+          {t("অনুমোদন")}
         </button>
       )}
 
@@ -45,11 +47,11 @@ export default function JobAction({ id, status }) {
           className="btn btn-line btn-small"
           onClick={() => setStatus("closed")}
         >
-          বন্ধ করুন
+          {t("বন্ধ করুন")}
         </button>
       )}
 
-      {status === "closed" && <span className="dim">শেষ</span>}
+      {status === "closed" && <span className="dim">{t("শেষ")}</span>}
 
       <span className="dim"> {message}</span>
     </>

@@ -6,6 +6,7 @@ import BlockUser from "./BlockUser";
 import JobAction from "./JobAction";
 import ReplyComplaint from "./ReplyComplaint";
 import MakeAdmin from "./MakeAdmin";
+import { getT } from "../lib/lang-server";
 
 const levelName = {
   super: "সুপার অ্যাডমিন",
@@ -27,6 +28,7 @@ const complaintStatus = {
 
 export default async function AdminPanel() {
   const supabase = await serverClient();
+  const t = await getT();
 
   const {
     data: { user },
@@ -87,25 +89,25 @@ export default async function AdminPanel() {
 
           <div className="who">
             <b>{me.name}</b>
-            <span>{levelName[level]}</span>
+            <span>{t(levelName[level])}</span>
           </div>
 
           <div className="who-stats">
             <div>
               <b className="hot">{users.length}</b>
-              <span>ব্যবহারকারী</span>
+              <span>{t("ব্যবহারকারী")}</span>
             </div>
             <div>
               <b>{jobs.length}</b>
-              <span>কাজ</span>
+              <span>{t("কাজ")}</span>
             </div>
             <div>
               <b>{complaints.length}</b>
-              <span>অভিযোগ</span>
+              <span>{t("অভিযোগ")}</span>
             </div>
             <div>
               <b>{openComplaints.length}</b>
-              <span>উত্তর বাকি</span>
+              <span>{t("উত্তর বাকি")}</span>
             </div>
           </div>
         </div>
@@ -113,49 +115,50 @@ export default async function AdminPanel() {
 
       <div className="wrap">
         <div className="panel">
-          <h2>আপনি কী কী পারবেন</h2>
+          <h2>{t("আপনি কী কী পারবেন")}</h2>
           <p className="note">
-            আপনার স্তর <b>{levelName[level]}</b>। নিচে শুধু সেই ঘরগুলোই আছে যা
-            আপনার জন্য খোলা। বাকিগুলো সার্ভার থেকেই পাঠানো হয়নি।
+            {t("আপনার স্তর")} <b>{t(levelName[level])}</b>।{" "}
+            {t("নিচে শুধু সেই ঘরগুলোই আছে যা")}{" "}
+            {t("আপনার জন্য খোলা। বাকিগুলো সার্ভার থেকেই পাঠানো হয়নি।")}
           </p>
 
           <ul className="facts">
             <li>
-              <span>অভিযোগের উত্তর</span> সব স্তর
+              <span>{t("অভিযোগের উত্তর")}</span> {t("সব স্তর")}
             </li>
             <li>
-              <span>ব্যবহারকারী ব্লক</span> সুপার, মডারেটর
+              <span>{t("ব্যবহারকারী ব্লক")}</span> {t("সুপার, মডারেটর")}
             </li>
             <li>
-              <span>কাজ অনুমোদন বা বন্ধ</span> সুপার, মডারেটর
+              <span>{t("কাজ অনুমোদন বা বন্ধ")}</span> {t("সুপার, মডারেটর")}
             </li>
             <li>
-              <span>নতুন অ্যাডমিন বানানো</span> শুধু সুপার
+              <span>{t("নতুন অ্যাডমিন বানানো")}</span> {t("শুধু সুপার")}
             </li>
           </ul>
         </div>
 
         {canManage && (
           <div className="panel">
-            <h2>ব্যবহারকারী</h2>
+            <h2>{t("ব্যবহারকারী")}</h2>
 
             <div className="scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>নাম</th>
-                    <th>ফোন</th>
-                    <th>ধরন</th>
-                    <th>জেলা</th>
-                    <th>অবস্থা</th>
-                    <th>কাজ</th>
+                    <th>{t("নাম")}</th>
+                    <th>{t("ফোন")}</th>
+                    <th>{t("ধরন")}</th>
+                    <th>{t("জেলা")}</th>
+                    <th>{t("অবস্থা")}</th>
+                    <th>{t("কাজ")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {users.length === 0 && (
                     <tr>
                       <td colSpan="6" className="empty">
-                        কেউ নেই।
+                        {t("কেউ নেই।")}
                       </td>
                     </tr>
                   )}
@@ -165,18 +168,18 @@ export default async function AdminPanel() {
                       <td>{u.name}</td>
                       <td>{u.phone}</td>
                       <td>
-                        {roleName[u.role] || u.role}
-                        {u.admin_level ? " (" + levelName[u.admin_level] + ")" : ""}
+                        {t(roleName[u.role] || u.role)}
+                        {u.admin_level ? " (" + t(levelName[u.admin_level]) + ")" : ""}
                       </td>
                       <td>{u.district || "-"}</td>
                       <td>
                         <span className={u.is_active ? "stamp good" : "stamp bad"}>
-                          {u.is_active ? "সচল" : "ব্লক"}
+                          {u.is_active ? t("সচল") : t("ব্লক")}
                         </span>
                       </td>
                       <td>
                         {u.id === me.id ? (
-                          <span className="dim">আপনি নিজে</span>
+                          <span className="dim">{t("আপনি নিজে")}</span>
                         ) : (
                           <BlockUser id={u.id} active={u.is_active} />
                         )}
@@ -191,26 +194,26 @@ export default async function AdminPanel() {
 
         {canManage && (
           <div className="panel">
-            <h2>কাজের পোস্ট</h2>
+            <h2>{t("কাজের পোস্ট")}</h2>
 
             <div className="scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>শিরোনাম</th>
-                    <th>ধরন</th>
-                    <th>মজুরি</th>
-                    <th>এলাকা</th>
-                    <th>পোস্ট করেছেন</th>
-                    <th>অবস্থা</th>
-                    <th>কাজ</th>
+                    <th>{t("শিরোনাম")}</th>
+                    <th>{t("ধরন")}</th>
+                    <th>{t("মজুরি")}</th>
+                    <th>{t("এলাকা")}</th>
+                    <th>{t("পোস্ট করেছেন")}</th>
+                    <th>{t("অবস্থা")}</th>
+                    <th>{t("কাজ")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {jobs.length === 0 && (
                     <tr>
                       <td colSpan="7" className="empty">
-                        কিছু নেই।
+                        {t("কিছু নেই।")}
                       </td>
                     </tr>
                   )}
@@ -249,24 +252,24 @@ export default async function AdminPanel() {
         )}
 
         <div className="panel">
-          <h2>অভিযোগ</h2>
+          <h2>{t("অভিযোগ")}</h2>
 
           <div className="scroll">
             <table>
               <thead>
                 <tr>
-                  <th>কে</th>
-                  <th>বিষয়</th>
-                  <th>বিস্তারিত</th>
-                  <th>অবস্থা</th>
-                  <th>উত্তর</th>
+                  <th>{t("কে")}</th>
+                  <th>{t("বিষয়")}</th>
+                  <th>{t("বিস্তারিত")}</th>
+                  <th>{t("অবস্থা")}</th>
+                  <th>{t("উত্তর")}</th>
                 </tr>
               </thead>
               <tbody>
                 {complaints.length === 0 && (
                   <tr>
                     <td colSpan="5" className="empty">
-                      কোনো অভিযোগ নেই।
+                      {t("কোনো অভিযোগ নেই।")}
                     </td>
                   </tr>
                 )}
@@ -286,7 +289,7 @@ export default async function AdminPanel() {
                           x.status === "pending" ? "stamp wait" : "stamp good"
                         }
                       >
-                        {complaintStatus[x.status] || x.status}
+                        {t(complaintStatus[x.status] || x.status)}
                       </span>
                     </td>
                     <td>

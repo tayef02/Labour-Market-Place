@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { serverClient } from "../lib/supabase-server";
+import { getT } from "../lib/lang-server";
 import Logout from "./Logout";
+import LangSwitch from "./LangSwitch";
 
 const menuLinks = [
   ["/", "হোম"],
@@ -13,6 +15,7 @@ const menuLinks = [
 ];
 
 export default async function Header() {
+  const t = await getT();
   const supabase = await serverClient();
 
   const {
@@ -34,13 +37,13 @@ export default async function Header() {
   return (
     <header className="topbar">
       <Link href="/" className="brand">
-        লেবার মার্কেট প্লেস
+        {t("লেবার মার্কেট প্লেস")}
       </Link>
 
       <ul className="menu">
         {menuLinks.map(([href, label]) => (
           <li key={href}>
-            <Link href={href}>{label}</Link>
+            <Link href={href}>{t(label)}</Link>
           </li>
         ))}
 
@@ -48,11 +51,14 @@ export default async function Header() {
           <>
             {profile.role === "admin" && (
               <li>
-                <Link href="/admin">অ্যাডমিন</Link>
+                <Link href="/admin">{t("অ্যাডমিন")}</Link>
               </li>
             )}
             <li>
               <Link href="/dashboard">{profile.name}</Link>
+            </li>
+            <li>
+              <Link href="/profile">{t("প্রোফাইল")}</Link>
             </li>
             <li>
               <Logout />
@@ -61,15 +67,19 @@ export default async function Header() {
         ) : (
           <>
             <li>
-              <Link href="/login">লগইন</Link>
+              <Link href="/login">{t("লগইন")}</Link>
             </li>
             <li>
               <Link href="/register" className="btn btn-main">
-                নিবন্ধন
+                {t("নিবন্ধন")}
               </Link>
             </li>
           </>
         )}
+
+        <li>
+          <LangSwitch />
+        </li>
       </ul>
     </header>
   );

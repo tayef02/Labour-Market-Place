@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
 import { Icon, tradeList, money, area } from "../lib/icons";
+import { getT } from "../lib/lang-server";
 
 export default async function Jobs({ searchParams }) {
   const params = await searchParams;
+  const t = await getT();
   const picked = params.trade || "";
 
   let query = supabase.from("jobs").select("*").in("status", ["open", "closed"]);
@@ -17,8 +19,8 @@ export default async function Jobs({ searchParams }) {
   return (
     <>
       <section className="page-top">
-        <h1>খোলা কাজ</h1>
-        <p>কোনো একটা কাজের ছবিতে চাপ দিলে শুধু সেই কাজগুলো দেখাবে।</p>
+        <h1>{t("খোলা কাজ")}</h1>
+        <p>{t("কোনো একটা কাজের ছবিতে চাপ দিলে শুধু সেই কাজগুলো দেখাবে।")}</p>
       </section>
 
       <div className="wrap">
@@ -41,8 +43,8 @@ export default async function Jobs({ searchParams }) {
 
         <p className="dim">
           {!jobs || jobs.length === 0
-            ? "কিছু পাওয়া যায়নি।"
-            : jobs.length + " টি কাজ পাওয়া গেছে"}
+            ? t("কিছু পাওয়া যায়নি।")
+            : jobs.length + " " + t("টি কাজ পাওয়া গেছে")}
         </p>
 
         <div className="cards">
@@ -65,7 +67,7 @@ export default async function Jobs({ searchParams }) {
                     <ul className="facts">
                       <li>{area(j)}</li>
                       <li>{j.start_date || "-"}</li>
-                      <li>{(j.workers_needed || 1) + " জন"}</li>
+                      <li>{(j.workers_needed || 1) + " " + t("জন")}</li>
                       <li>{j.client_name || "-"}</li>
                     </ul>
                   </div>
@@ -73,14 +75,14 @@ export default async function Jobs({ searchParams }) {
                   <div className="card-end">
                     <div className="wage">
                       {money(j.wage)}
-                      <small>প্রতিদিন</small>
+                      <small>{t("প্রতিদিন")}</small>
                     </div>
 
                     {filled ? (
-                      <span className="stamp off">পূরণ হয়েছে</span>
+                      <span className="stamp off">{t("পূরণ হয়েছে")}</span>
                     ) : (
                       <Link href={`/jobs/${j.id}`} className="btn btn-main">
-                        দেখুন
+                        {t("দেখুন")}
                       </Link>
                     )}
                   </div>

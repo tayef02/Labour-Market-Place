@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { serverClient } from "../lib/supabase-server";
 import { Icon, StarBar, averageStars, money, area } from "../lib/icons";
+import { getT } from "../lib/lang-server";
 
 const statusText = {
   pending: "অপেক্ষমাণ",
@@ -10,6 +11,7 @@ const statusText = {
 
 export default async function WorkerDashboard({ profile }) {
   const supabase = await serverClient();
+  const t = await getT();
 
   const { data: applications } = await supabase
     .from("applications")
@@ -56,31 +58,31 @@ export default async function WorkerDashboard({ profile }) {
 
           <div className="who">
             <b>{profile.name}</b>
-            <span>শ্রমিক</span>
+            <span>{t("শ্রমিক")}</span>
           </div>
 
           <div className="who-stats">
             <div>
               <b className="hot">{rows.length}</b>
-              <span>মোট আবেদন</span>
+              <span>{t("মোট আবেদন")}</span>
             </div>
             <div>
               <b>{waiting.length}</b>
-              <span>অপেক্ষমাণ</span>
+              <span>{t("অপেক্ষমাণ")}</span>
             </div>
             <div>
               <b>{taken.length}</b>
-              <span>গৃহীত</span>
+              <span>{t("গৃহীত")}</span>
             </div>
             <div>
               <b>{refused.length}</b>
-              <span>বাতিল</span>
+              <span>{t("বাতিল")}</span>
             </div>
             <div>
               <b>
                 <StarBar score={scores[profile.id]} />
               </b>
-              <span>আমার রেটিং</span>
+              <span>{t("আমার রেটিং")}</span>
             </div>
           </div>
         </div>
@@ -90,22 +92,22 @@ export default async function WorkerDashboard({ profile }) {
         <div className="market-head">
           <div>
             <h2 className="title" style={{ marginBottom: 0 }}>
-              আমার আবেদন
+              {t("আমার আবেদন")}
             </h2>
-            <p className="note">কোন কাজে আবেদন করেছেন, কী অবস্থা</p>
+            <p className="note">{t("কোন কাজে আবেদন করেছেন, কী অবস্থা")}</p>
           </div>
-          <Link href="/jobs">নতুন কাজ খুঁজুন</Link>
+          <Link href="/jobs">{t("নতুন কাজ খুঁজুন")}</Link>
         </div>
 
         <div className="pipe">
           <div className="lane">
             <div className="lane-top">
-              <b>অপেক্ষমাণ</b>
+              <b>{t("অপেক্ষমাণ")}</b>
               <span>{waiting.length}</span>
             </div>
             <div className="lane-body">
               {waiting.length === 0 ? (
-                <p className="empty">কিছু নেই।</p>
+                <p className="empty">{t("কিছু নেই।")}</p>
               ) : (
                 waiting.map((a) => <Mini a={a} key={a.id} />)
               )}
@@ -114,12 +116,12 @@ export default async function WorkerDashboard({ profile }) {
 
           <div className="lane">
             <div className="lane-top">
-              <b>গৃহীত</b>
+              <b>{t("গৃহীত")}</b>
               <span>{taken.length}</span>
             </div>
             <div className="lane-body">
               {taken.length === 0 ? (
-                <p className="empty">কিছু নেই।</p>
+                <p className="empty">{t("কিছু নেই।")}</p>
               ) : (
                 taken.map((a) => <Mini a={a} key={a.id} />)
               )}
@@ -128,12 +130,12 @@ export default async function WorkerDashboard({ profile }) {
 
           <div className="lane">
             <div className="lane-top">
-              <b>বাতিল</b>
+              <b>{t("বাতিল")}</b>
               <span>{refused.length}</span>
             </div>
             <div className="lane-body">
               {refused.length === 0 ? (
-                <p className="empty">কিছু নেই।</p>
+                <p className="empty">{t("কিছু নেই।")}</p>
               ) : (
                 refused.map((a) => <Mini a={a} key={a.id} />)
               )}

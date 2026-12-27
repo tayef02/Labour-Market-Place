@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { serverClient } from "../lib/supabase-server";
 import ComplaintForm from "./ComplaintForm";
+import { getT } from "../lib/lang-server";
 
 const statusText = {
   pending: "অপেক্ষমাণ",
@@ -16,6 +17,7 @@ function stampFor(status) {
 
 export default async function Complaints() {
   const supabase = await serverClient();
+  const t = await getT();
 
   const {
     data: { user },
@@ -45,8 +47,8 @@ export default async function Complaints() {
   return (
     <>
       <section className="page-top">
-        <h1>সহায়তা ও অভিযোগ</h1>
-        <p>কী সমস্যা হয়েছে লিখুন। একজন সাপোর্ট অ্যাডমিন প্রতিটা পড়েন।</p>
+        <h1>{t("সহায়তা ও অভিযোগ")}</h1>
+        <p>{t("কী সমস্যা হয়েছে লিখুন। একজন সাপোর্ট অ্যাডমিন প্রতিটা পড়েন।")}</p>
       </section>
 
       <div className="wrap narrow" style={{ maxWidth: "620px" }}>
@@ -54,31 +56,31 @@ export default async function Complaints() {
           <ComplaintForm profile={profile} />
         ) : (
           <div className="panel">
-            <h2>অভিযোগ পাঠান</h2>
+            <h2>{t("অভিযোগ পাঠান")}</h2>
             <p className="note">
-              আগে <Link href="/login">লগইন করুন</Link>।
+              <Link href="/login">{t("লগইন করুন")}</Link>
             </p>
           </div>
         )}
 
         <div className="panel">
-          <h2>আমার অভিযোগ</h2>
+          <h2>{t("আমার অভিযোগ")}</h2>
 
           <div className="scroll" style={{ marginTop: "16px" }}>
             <table>
               <thead>
                 <tr>
-                  <th>বিষয়</th>
-                  <th>পাঠানোর দিন</th>
-                  <th>অবস্থা</th>
-                  <th>উত্তর</th>
+                  <th>{t("বিষয়")}</th>
+                  <th>{t("পাঠানোর দিন")}</th>
+                  <th>{t("অবস্থা")}</th>
+                  <th>{t("উত্তর")}</th>
                 </tr>
               </thead>
               <tbody>
                 {!profile && (
                   <tr>
                     <td colSpan="4" className="empty">
-                      নিজের অভিযোগ দেখতে লগইন করুন।
+                      {t("নিজের অভিযোগ দেখতে লগইন করুন।")}
                     </td>
                   </tr>
                 )}
@@ -86,7 +88,7 @@ export default async function Complaints() {
                 {profile && mine.length === 0 && (
                   <tr>
                     <td colSpan="4" className="empty">
-                      এখনো কিছু পাঠাননি।
+                      {t("এখনো কিছু পাঠাননি।")}
                     </td>
                   </tr>
                 )}
@@ -97,10 +99,10 @@ export default async function Complaints() {
                     <td>{c.created_at.substring(0, 10)}</td>
                     <td>
                       <span className={"stamp " + stampFor(c.status)}>
-                        {statusText[c.status] || c.status}
+                        {t(statusText[c.status] || c.status)}
                       </span>
                     </td>
-                    <td>{c.reply || <span className="dim">অপেক্ষায়</span>}</td>
+                    <td>{c.reply || <span className="dim">{t("অপেক্ষায়")}</span>}</td>
                   </tr>
                 ))}
               </tbody>

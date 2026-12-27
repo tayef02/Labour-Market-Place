@@ -2,6 +2,7 @@ import Link from "next/link";
 import { serverClient } from "../../lib/supabase-server";
 import { Icon, money, area } from "../../lib/icons";
 import ApplyButton from "./ApplyButton";
+import { getT } from "../../lib/lang-server";
 
 const statusText = {
   open: "খোলা",
@@ -27,6 +28,7 @@ function Line({ label, value }) {
 export default async function JobDetail({ params }) {
   const { id } = await params;
   const supabase = await serverClient();
+  const t = await getT();
 
   const { data: j } = await supabase
     .from("jobs")
@@ -37,7 +39,7 @@ export default async function JobDetail({ params }) {
   if (!j) {
     return (
       <div className="wrap">
-        <p className="empty">এই কাজটি পাওয়া যায়নি।</p>
+        <p className="empty">{t("এই কাজটি পাওয়া যায়নি।")}</p>
       </div>
     );
   }
@@ -62,8 +64,10 @@ export default async function JobDetail({ params }) {
     <div className="wrap">
       <div className="slip">
         <div className="slip-top">
-          <span>কাজের চিঠি</span>
-          <span className="num">নং {j.id}</span>
+          <span>{t("কাজের চিঠি")}</span>
+          <span className="num">
+            {t("নং")} {j.id}
+          </span>
         </div>
 
         <div className="slip-head">
@@ -73,9 +77,9 @@ export default async function JobDetail({ params }) {
           <div>
             <h1>{j.title}</h1>
             <p>
-              {j.job_type} দরকার &middot;{" "}
+              {j.job_type} {t("দরকার")} &middot;{" "}
               <span className={"stamp " + stampFor(j.status)}>
-                {statusText[j.status] || j.status}
+                {t(statusText[j.status] || j.status)}
               </span>
             </p>
           </div>
@@ -86,35 +90,35 @@ export default async function JobDetail({ params }) {
         <div className="slip-wage">
           <div>
             <b className="num">{money(j.wage)}</b>
-            <span>প্রতিদিন, জনপ্রতি</span>
+            <span>{t("প্রতিদিন, জনপ্রতি")}</span>
           </div>
           <div>
             <b className="num">{j.workers_needed || 1}</b>
-            <span>কতজন লাগবে</span>
+            <span>{t("কতজন লাগবে")}</span>
           </div>
           <div>
             <b className="num">{j.duration || "-"}</b>
-            <span>কত দিনের কাজ</span>
+            <span>{t("কত দিনের কাজ")}</span>
           </div>
         </div>
 
         <div className="tear"></div>
 
         <div className="docket">
-          <Line label="শুরু" value={j.start_date || "-"} />
-          <Line label="বিভাগ" value={j.division || "-"} />
-          <Line label="এলাকা" value={area(j)} />
-          <Line label="ইউনিয়ন বা ওয়ার্ড" value={j.union_name || "-"} />
-          <Line label="ঠিকানা" value={j.address || "-"} />
-          <Line label="পোস্ট করেছেন" value={j.client_name || "-"} />
-          <Line label="ফোন" value={j.contact_phone || "-"} />
+          <Line label={t("শুরু")} value={j.start_date || "-"} />
+          <Line label={t("বিভাগ")} value={j.division || "-"} />
+          <Line label={t("এলাকা")} value={area(j)} />
+          <Line label={t("ইউনিয়ন বা ওয়ার্ড")} value={j.union_name || "-"} />
+          <Line label={t("ঠিকানা")} value={j.address || "-"} />
+          <Line label={t("পোস্ট করেছেন")} value={j.client_name || "-"} />
+          <Line label={t("ফোন")} value={j.contact_phone || "-"} />
         </div>
 
         {j.details && <p className="slip-note">{j.details}</p>}
 
         <div className="slip-foot">
           {j.status !== "open" && (
-            <p className="note">এই কাজটি খোলা নেই, তাই আবেদন করা যাবে না।</p>
+            <p className="note">{t("এই কাজটি খোলা নেই, তাই আবেদন করা যাবে না।")}</p>
           )}
 
           {j.status === "open" && profile && profile.role === "worker" && (
@@ -122,12 +126,12 @@ export default async function JobDetail({ params }) {
           )}
 
           {j.status === "open" && profile && profile.role === "client" && (
-            <p className="note">নিয়োগদাতা হিসেবে আবেদন করা যায় না।</p>
+            <p className="note">{t("নিয়োগদাতা হিসেবে আবেদন করা যায় না।")}</p>
           )}
 
           {j.status === "open" && !user && (
             <p className="note">
-              <Link href="/login">আবেদন করতে লগইন করুন</Link>
+              <Link href="/login">{t("আবেদন করতে লগইন করুন")}</Link>
             </p>
           )}
         </div>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
 import LocationPicker from "../components/LocationPicker";
 import { tradeList } from "../lib/icons";
+import { useT } from "../components/LangProvider";
 
 export default function JobForm({ profile }) {
   const [form, setForm] = useState({
@@ -26,6 +27,7 @@ export default function JobForm({ profile }) {
   const [message, setMessage] = useState("");
   const [kind, setKind] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
@@ -36,7 +38,7 @@ export default function JobForm({ profile }) {
   async function handleSubmit(event) {
     event.preventDefault();
     setKind("");
-    setMessage("অপেক্ষা করুন...");
+    setMessage(t("অপেক্ষা করুন..."));
 
     const { error } = await supabase.from("jobs").insert({
       ...form,
@@ -49,7 +51,7 @@ export default function JobForm({ profile }) {
 
     if (error) {
       setKind("error");
-      setMessage("কাজটি পোস্ট হয়নি: " + error.message);
+      setMessage(t("কাজটি পোস্ট হয়নি:") + " " + error.message);
       return;
     }
 
@@ -61,10 +63,10 @@ export default function JobForm({ profile }) {
     <section className="signin">
       <div className="narrow" style={{ maxWidth: "620px" }}>
         <div className="panel">
-          <h2>কাজ পোস্ট করুন</h2>
+          <h2>{t("কাজ পোস্ট করুন")}</h2>
           <p className="note">
-            কাজটা কী, কোথায়, আর দৈনিক কত মজুরি — এটুকু লিখলেই শ্রমিকরা দেখতে
-            পাবেন।
+            {t("কাজটা কী, কোথায়, আর দৈনিক কত মজুরি — এটুকু লিখলেই শ্রমিকরা দেখতে")}{" "}
+            {t("পাবেন।")}
           </p>
 
           {message && (
@@ -75,12 +77,12 @@ export default function JobForm({ profile }) {
 
           <form onSubmit={handleSubmit} style={{ marginTop: "20px" }}>
             <div className="field">
-              <label htmlFor="title">কাজের শিরোনাম</label>
+              <label htmlFor="title">{t("কাজের শিরোনাম")}</label>
               <input
                 type="text"
                 id="title"
                 name="title"
-                placeholder="যেমন: সীমানা দেয়ালের জন্য দুজন রাজমিস্ত্রি"
+                placeholder={t("যেমন: সীমানা দেয়ালের জন্য দুজন রাজমিস্ত্রি")}
                 value={form.title}
                 onChange={change}
                 required
@@ -89,7 +91,7 @@ export default function JobForm({ profile }) {
 
             <div className="two">
               <div className="field">
-                <label htmlFor="job_type">কোন কাজ</label>
+                <label htmlFor="job_type">{t("কোন কাজ")}</label>
                 <select
                   id="job_type"
                   name="job_type"
@@ -105,7 +107,7 @@ export default function JobForm({ profile }) {
               </div>
 
               <div className="field">
-                <label htmlFor="wage">দৈনিক মজুরি (টাকা)</label>
+                <label htmlFor="wage">{t("দৈনিক মজুরি (টাকা)")}</label>
                 <input
                   type="number"
                   id="wage"
@@ -120,7 +122,7 @@ export default function JobForm({ profile }) {
 
             <div className="two">
               <div className="field">
-                <label htmlFor="workers_needed">কতজন লাগবে</label>
+                <label htmlFor="workers_needed">{t("কতজন লাগবে")}</label>
                 <input
                   type="number"
                   id="workers_needed"
@@ -132,12 +134,12 @@ export default function JobForm({ profile }) {
               </div>
 
               <div className="field">
-                <label htmlFor="duration">কত দিনের কাজ</label>
+                <label htmlFor="duration">{t("কত দিনের কাজ")}</label>
                 <input
                   type="text"
                   id="duration"
                   name="duration"
-                  placeholder="৬ দিন"
+                  placeholder={t("৬ দিন")}
                   value={form.duration}
                   onChange={change}
                 />
@@ -145,7 +147,7 @@ export default function JobForm({ profile }) {
             </div>
 
             <div className="field">
-              <label htmlFor="start_date">শুরুর তারিখ</label>
+              <label htmlFor="start_date">{t("শুরুর তারিখ")}</label>
               <input
                 type="date"
                 id="start_date"
@@ -158,7 +160,7 @@ export default function JobForm({ profile }) {
             <LocationPicker form={form} setForm={setForm} />
 
             <div className="field">
-              <label htmlFor="union_name">ইউনিয়ন বা ওয়ার্ড</label>
+              <label htmlFor="union_name">{t("ইউনিয়ন বা ওয়ার্ড")}</label>
               <input
                 type="text"
                 id="union_name"
@@ -169,31 +171,31 @@ export default function JobForm({ profile }) {
             </div>
 
             <div className="field">
-              <label htmlFor="address">ঠিকানা</label>
+              <label htmlFor="address">{t("ঠিকানা")}</label>
               <input
                 type="text"
                 id="address"
                 name="address"
-                placeholder="গ্রাম, রাস্তা, বাড়ির নম্বর বা পরিচিত কিছু"
+                placeholder={t("গ্রাম, রাস্তা, বাড়ির নম্বর বা পরিচিত কিছু")}
                 value={form.address}
                 onChange={change}
               />
             </div>
 
             <div className="field">
-              <label htmlFor="details">বিস্তারিত</label>
+              <label htmlFor="details">{t("বিস্তারিত")}</label>
               <textarea
                 id="details"
                 name="details"
                 rows="4"
-                placeholder="কখন শুরু, খাওয়ার ব্যবস্থা আছে কিনা, মালামাল কে দেবে"
+                placeholder={t("কখন শুরু, খাওয়ার ব্যবস্থা আছে কিনা, মালামাল কে দেবে")}
                 value={form.details}
                 onChange={change}
               ></textarea>
             </div>
 
             <div className="field">
-              <label htmlFor="contact_phone">যোগাযোগের ফোন</label>
+              <label htmlFor="contact_phone">{t("যোগাযোগের ফোন")}</label>
               <input
                 type="tel"
                 id="contact_phone"
@@ -205,7 +207,7 @@ export default function JobForm({ profile }) {
             </div>
 
             <button type="submit" className="btn btn-main btn-wide">
-              কাজটি পোস্ট করুন
+              {t("কাজটি পোস্ট করুন")}
             </button>
           </form>
         </div>

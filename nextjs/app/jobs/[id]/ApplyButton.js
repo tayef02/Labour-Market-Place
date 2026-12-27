@@ -3,17 +3,19 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "../../lib/supabase-client";
+import { useT } from "../../components/LangProvider";
 
 export default function ApplyButton({ jobId, profile }) {
   const [message, setMessage] = useState("");
   const [kind, setKind] = useState("");
 
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
   async function handleClick() {
     setKind("");
-    setMessage("অপেক্ষা করুন...");
+    setMessage(t("অপেক্ষা করুন..."));
 
     const { error } = await supabase.from("applications").insert({
       job_id: jobId,
@@ -26,25 +28,21 @@ export default function ApplyButton({ jobId, profile }) {
       setKind("error");
       setMessage(
         error.code === "23505"
-          ? "আপনি আগেই আবেদন করেছেন।"
-          : "সমস্যা: " + error.message
+          ? t("আপনি আগেই আবেদন করেছেন।")
+          : t("সমস্যা:") + " " + error.message
       );
       return;
     }
 
     setKind("success");
-    setMessage("আবেদন জমা হয়েছে। নিয়োগদাতা এখন আপনাকে দেখতে পাবেন।");
+    setMessage(t("আবেদন জমা হয়েছে। নিয়োগদাতা এখন আপনাকে দেখতে পাবেন।"));
     router.refresh();
   }
 
   return (
     <>
-      <button
-        type="button"
-        className="btn btn-main btn-wide"
-        onClick={handleClick}
-      >
-        এই কাজে আবেদন করুন
+      <button type="button" className="btn btn-main btn-wide" onClick={handleClick}>
+        {t("এই কাজে আবেদন করুন")}
       </button>
 
       {message && (

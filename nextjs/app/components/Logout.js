@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { browserClient } from "../lib/supabase-client";
+import { useT } from "./LangProvider";
 
 export default function Logout() {
+  const t = useT();
   const router = useRouter();
   const supabase = browserClient();
 
@@ -15,7 +17,7 @@ export default function Logout() {
 
   return (
     <button type="button" className="btn btn-line" onClick={handleClick}>
-      লগ আউট
+      {t("লগ আউট")}
     </button>
   );
 }

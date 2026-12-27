@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { divisionList, upazilaList, allDivisions } from "../lib/locations";
 import { fetchDivisions, fetchDistricts } from "../lib/bdapis";
+import { useT } from "./LangProvider";
 
 export default function LocationPicker({ form, setForm }) {
+  const t = useT();
   const [divisions, setDivisions] = useState(allDivisions);
   const [districts, setDistricts] = useState([]);
   const [upazilas, setUpazilas] = useState([]);
@@ -111,14 +113,14 @@ export default function LocationPicker({ form, setForm }) {
   return (
     <>
       <div className="field">
-        <label htmlFor="division">বিভাগ</label>
+        <label htmlFor="division">{t("বিভাগ")}</label>
         <select
           id="division"
           value={form.division}
           onChange={pickDivision}
           required
         >
-          <option value="">বিভাগ বেছে নিন</option>
+          <option value="">{t("বিভাগ বেছে নিন")}</option>
           {divisions.map((d) => (
             <option key={d} value={d}>
               {d}
@@ -129,7 +131,7 @@ export default function LocationPicker({ form, setForm }) {
 
       <div className="two">
         <div className="field">
-          <label htmlFor="district">জেলা</label>
+          <label htmlFor="district">{t("জেলা")}</label>
           <select
             id="district"
             value={form.district}
@@ -137,7 +139,7 @@ export default function LocationPicker({ form, setForm }) {
             required
           >
             <option value="">
-              {form.division ? "জেলা বেছে নিন" : "আগে বিভাগ বাছুন"}
+              {form.division ? t("জেলা বেছে নিন") : t("আগে বিভাগ বাছুন")}
             </option>
             {districts.map((d) => (
               <option key={d} value={d}>
@@ -148,7 +150,7 @@ export default function LocationPicker({ form, setForm }) {
         </div>
 
         <div className="field">
-          <label htmlFor="upazila">উপজেলা</label>
+          <label htmlFor="upazila">{t("উপজেলা")}</label>
           <select
             id="upazila"
             value={form.upazila}
@@ -156,7 +158,7 @@ export default function LocationPicker({ form, setForm }) {
             required
           >
             <option value="">
-              {form.district ? "উপজেলা বেছে নিন" : "আগে জেলা বাছুন"}
+              {form.district ? t("উপজেলা বেছে নিন") : t("আগে জেলা বাছুন")}
             </option>
             {upazilas.map((u) => (
               <option key={u} value={u}>
@@ -169,8 +171,8 @@ export default function LocationPicker({ form, setForm }) {
 
       <p className="note" style={{ marginTop: "-6px" }}>
         {source === "api"
-          ? "ঠিকানা bdapis থেকে আনা হচ্ছে।"
-          : "bdapis এ পৌঁছানো যায়নি, সাইটের নিজের তালিকা ব্যবহার হচ্ছে।"}
+          ? t("ঠিকানা bdapis থেকে আনা হচ্ছে।")
+          : "bdapis " + t("এ পৌঁছানো যায়নি, সাইটের নিজের তালিকা ব্যবহার হচ্ছে।")}
       </p>
     </>
   );
